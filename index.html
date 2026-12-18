@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escala Sim · Escalas do ministério de louvor, sem planilha</title>
+  <meta name="description" content="Escala Sim organiza as escalas do ministério de louvor, áudio e demais equipes da igreja: confirmação de presença, repertório com tom e cifra, chat da escala, lembretes no celular e indisponibilidades.">
+  <meta name="theme-color" content="#6528f5">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://escalasim.com.br/">
+  <meta property="og:title" content="Escala Sim · Escalas do ministério, sem planilha">
+  <meta property="og:description" content="Escalas, repertório, chat e lembretes da equipe de louvor em um só app.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://escalasim.com.br/">
+  <meta property="og:image" content="https://escalasim.com.br/img/mes.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f1ec; --card: #fff; --ink: #1f1d1b; --muted: #6b645e; --line: #e6ddd4;
+      --brand: #6528f5; --brand-2: #4614ad; --brand-soft: #efeaff; --ok: #10b981;
+      --radius: 22px; --shadow: 0 10px 30px -12px rgba(40, 20, 90, .25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+    /* Topo */
+    .nav { position: sticky; top: 0; z-index: 10; background: rgba(246, 241, 236, .85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; text-decoration: none; letter-spacing: -.02em; }
+    .logo img { width: 34px; height: 34px; }
+    .logo b { color: var(--brand); }
+    .nav nav { display: flex; gap: 22px; align-items: center; font-size: 15px; font-weight: 600; }
+    .nav nav a { text-decoration: none; color: var(--muted); }
+    .nav nav a:hover { color: var(--ink); }
+    @media (max-width: 720px) { .nav nav a:not(.btn) { display: none; } }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 14px; font-weight: 700; font-size: 16px; text-decoration: none; transition: transform .15s, box-shadow .15s, background .15s; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--brand); color: #fff !important; box-shadow: 0 8px 20px -8px rgba(101, 40, 245, .6); }
+    .btn-primary:hover { background: #5518d8; }
+    .btn-ghost { background: #fff; border: 1px solid var(--line); color: var(--ink) !important; }
+    .btn-sm { padding: 9px 16px; font-size: 14px; border-radius: 12px; }
+
+    /* Hero */
+    .hero { padding: 72px 0 56px; overflow: hidden; }
+    .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-2); font-weight: 700; font-size: 13px; }
+    h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.05; letter-spacing: -.035em; margin: 18px 0 18px; font-weight: 800; }
+    h1 .yes { color: var(--brand); white-space: nowrap; }
+    .lead { font-size: 19px; color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .fine { margin-top: 14px; font-size: 13px; color: var(--muted); }
+    .phones { position: relative; height: 560px; }
+    .phone { position: absolute; width: 260px; border-radius: 34px; padding: 9px; background: #1d1b1a; box-shadow: var(--shadow), 0 30px 60px -20px rgba(0,0,0,.35); }
+    .phone img { width: 100%; height: auto; border-radius: 26px; aspect-ratio: 390 / 700; background: #efe6de; }
+    .phone.a { right: 150px; top: 30px; transform: rotate(-6deg); }
+    .phone.b { right: 0; top: 0; transform: rotate(4deg); }
+    @media (max-width: 900px) {
+      .hero .wrap { grid-template-columns: 1fr; }
+      .phones { height: auto; display: flex; justify-content: center; }
+      .phone.a { display: none; }
+      .phone.b { position: relative; width: 250px; transform: rotate(2deg); }
+    }
+
+    /* Seções */
+    section { padding: 72px 0; }
+    .sec-title { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+    .sec-title h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.03em; line-height: 1.15; margin: 10px 0 12px; }
+    .sec-title p { color: var(--muted); font-size: 18px; margin: 0; }
+    .kicker { color: var(--brand); font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+
+    .pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .pain { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .pain s { color: #b45309; text-decoration-thickness: 2px; font-weight: 700; }
+    .pain p { margin: 8px 0 0; color: var(--muted); }
+    @media (max-width: 800px) { .pains { grid-template-columns: 1fr; } }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feat { background: var(--card); border-radius: var(--radius); padding: 24px; box-shadow: 0 1px 0 var(--line); border: 1px solid var(--line); }
+    .feat .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: var(--brand-soft); }
+    .feat h3 { margin: 14px 0 6px; font-size: 18px; letter-spacing: -.01em; }
+    .feat p { margin: 0; color: var(--muted); font-size: 15px; }
+    @media (max-width: 900px) { .features { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
+
+    .show { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 72px; }
+    .show:last-child { margin-bottom: 0; }
+    .show.rev .txt { order: 2; }
+    .show h3 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -.025em; line-height: 1.2; margin: 8px 0 12px; }
+    .show p { color: var(--muted); font-size: 17px; margin: 0 0 14px; }
+    .show ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .show li { display: flex; gap: 10px; align-items: flex-start; }
+    .show li::before { content: "✓"; color: #fff; background: var(--ok); width: 20px; height: 20px; border-radius: 999px; display: grid; place-items: center; font-size: 12px; font-weight: 800; flex: none; margin-top: 3px; }
+    .show .shot { display: flex; justify-content: center; }
+    .show .shot .phone { position: relative; transform: none; width: 280px; }
+    @media (max-width: 860px) { .show { grid-template-columns: 1fr; gap: 28px; } .show.rev .txt { order: 0; } }
+
+    .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .role { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .role .em { font-size: 30px; }
+    .role h3 { margin: 8px 0 6px; }
+    .role p { margin: 0; color: var(--muted); }
+    @media (max-width: 800px) { .roles { grid-template-columns: 1fr; } }
+
+    .band { background: linear-gradient(135deg, #6528f5, #3b138c); color: #fff; border-radius: 32px; padding: 52px 40px; text-align: center; box-shadow: var(--shadow); }
+    .band h2 { font-size: clamp(28px, 3.8vw, 42px); letter-spacing: -.03em; line-height: 1.15; margin: 0 0 12px; }
+    .band p { color: rgba(255,255,255,.85); font-size: 18px; margin: 0 auto 26px; max-width: 36em; }
+    .band .btn-ghost { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); color: #fff !important; }
+    .band .btn-white { background: #fff; color: var(--brand-2) !important; }
+
+    .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+    details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; }
+    summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    summary::after { content: "+"; color: var(--brand); font-size: 22px; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { color: var(--muted); margin: 10px 0 0; }
+
+    footer { padding: 36px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="#"><img src="favicon.svg" alt="" width="34" height="34"><span>Escala <b>Sim</b></span></a>
+      <nav>
+        <a href="#recursos">Recursos</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#perguntas">Perguntas</a>
+        <a class="btn btn-primary btn-sm" href="#contato">Fale com a gente</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="pill">🎶 Para ministérios de louvor e equipes da igreja</span>
+          <h1>A escala do ministério,<br>com um <span class="yes">“Sim!”</span> de cada um.</h1>
+          <p class="lead">Chega de planilha, print no grupo e “quem toca domingo?”. No Escala Sim a liderança monta a escala, cada pessoa confirma pelo celular e todo mundo já chega sabendo as músicas, o tom e a cifra.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="https://vitorpantano.github.io/ministerio_louvor/?demo=admin" target="_blank" rel="noopener">👀 Ver demonstração</a>
+            <a class="btn btn-ghost" href="#contato">Quero para minha igreja</a>
+          </div>
+          <p class="fine">Funciona no navegador, no Android e no iPhone. Sem instalar nada da loja.</p>
+        </div>
+        <div class="phones" aria-hidden="true">
+          <div class="phone a"><img src="img/escala.webp" alt="" loading="eager" width="390" height="700"></div>
+          <div class="phone b"><img src="img/inicio.webp" alt="" loading="eager" width="390" height="700"></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 24px">
+      <div class="wrap">
+        <div class="sec-title">
+          <span class="kicker">Sabe aquela correria?</span>
+          <h2>Feito por quem serve no louvor e vive isso toda semana</h2>
+        </div>
+        <div class="pains">
+          <div class="pain"><s>Planilha desatualizada</s><p>Cada um com uma versão diferente da escala no celular.</p></div>
+          <div class="pain"><s>“Ninguém me avisou”</s><p>Gente que esqueceu o domingo ou descobriu na hora.</p></div>
+          <div class="pain"><s>“Qual é o tom?”</s><p>Repertório espalhado em mensagens, cifras e links perdidos.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recursos">
+      <div class="wrap">
+        <div class="sec-title">
+          <span class="kicker">Recursos</span>
+          <h2>Tudo que a equipe precisa, em um só lugar</h2>
+          <p>Simples para quem só quer ver a própria escala, completo para quem organiza.</p>
+        </div>
+        <div class="features">
+          <div class="feat"><div class="ic">🗓️</div><h3>Escalas por função</h3><p>Ministro, vocal, violão, baixo, bateria, áudio… monte cada culto em minutos.</p></div>
+          <div class="feat"><div class="ic">✅</div><h3>Confirmação de presença</h3><p>Cada pessoa confirma com um toque, e a liderança vê quem ainda não respondeu.</p></div>
+          <div class="feat"><div class="ic">🔔</div><h3>Lembretes automáticos</h3><p>Notificação no celular, e-mail e WhatsApp dias antes da escala.</p></div>
+          <div class="feat"><div class="ic">🎵</div><h3>Repertório com tom e cifra</h3><p>Músicas da escala com tom, BPM, cifra e vídeo, e histórico do que já foi tocado.</p></div>
+          <div class="feat"><div class="ic">💬</div><h3>Chat de cada escala</h3><p>A conversa do culto fica junto da escala, só com quem está escalado.</p></div>
+          <div class="feat"><div class="ic">🚫</div><h3>Indisponibilidade</h3><p>Cada um marca as datas em que não pode, e o app avisa quando há conflito.</p></div>
+          <div class="feat"><div class="ic">📋</div><h3>Visão do mês</h3><p>O quadro do mês inteiro, igual à planilha, pronto para imprimir ou mandar no grupo.</p></div>
+          <div class="feat"><div class="ic">🎚️</div><h3>Outras equipes</h3><p>Áudio, mídia e demais ministérios, cada um com sua escala e acesso.</p></div>
+          <div class="feat"><div class="ic">⏱️</div><h3>Metrônomo e relatórios</h3><p>Metrônomo para o ensaio, e relatórios de quem mais serviu e das músicas mais tocadas.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona">
+      <div class="wrap">
+        <div class="sec-title">
+          <span class="kicker">Como funciona</span>
+          <h2>Da escala montada ao “Sim!” de cada um</h2>
+        </div>
+
+        <div class="show">
+          <div class="txt">
+            <span class="kicker">1 · Monte</span>
+            <h3>O mês inteiro num quadro só</h3>
+            <p>Quinta, domingo de manhã, domingo à noite e os eventos especiais, com quem toca cada instrumento.</p>
+            <ul>
+              <li>Alerta de quem marcou indisponibilidade naquela data</li>
+              <li>Pronto para imprimir ou compartilhar</li>
+              <li>Cada um vê o próprio nome destacado</li>
+            </ul>
+          </div>
+          <div class="shot"><div class="phone"><img src="img/mes.webp" alt="Visão do mês com as escalas por função" loading="lazy" width="390" height="700"></div></div>
+        </div>
+
+        <div class="show rev">
+          <div class="txt">
+            <span class="kicker">2 · Avise</span>
+            <h3>Lembretes que chegam sozinhos</h3>
+            <p>Ninguém mais precisa mandar mensagem um por um. O Escala Sim lembra a equipe e mostra quem já confirmou.</p>
+            <ul>
+              <li>Notificação no celular, e-mail e WhatsApp</li>
+              <li>Escolha quantos dias antes avisar</li>
+              <li>Resumo do mês pronto para o grupo</li>
+            </ul>
+          </div>
+          <div class="shot"><div class="phone"><img src="img/audio.webp" alt="Escala do áudio com confirmação de presença" loading="lazy" width="390" height="700"></div></div>
+        </div>
+
+        <div class="show">
+          <div class="txt">
+            <span class="kicker">3 · Prepare</span>
+            <h3>Músicas, tom e cifra na mão de todos</h3>
+            <p>O ministro monta o repertório e a equipe já ensaia com o tom certo, a cifra e o vídeo de referência.</p>
+            <ul>
+              <li>Repertório da igreja com busca e classificação</li>
+              <li>Tom e BPM específicos para cada culto</li>
+              <li>Metrônomo integrado</li>
+            </ul>
+          </div>
+          <div class="shot"><div class="phone"><img src="img/repertorio.webp" alt="Repertório com tom e cifra" loading="lazy" width="390" height="700"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-title">
+          <span class="kicker">Cada um no seu papel</span>
+          <h2>Acesso certo para cada pessoa</h2>
+        </div>
+        <div class="roles">
+          <div class="role"><div class="em">👑</div><h3>Admin</h3><p>Aprova cadastros, gerencia a equipe e vê tudo do ministério.</p></div>
+          <div class="role"><div class="em">🎤</div><h3>Ministro</h3><p>Monta escalas, escolhe as músicas e cuida do repertório e da agenda.</p></div>
+          <div class="role"><div class="em">🥁</div><h3>Membro</h3><p>Vê as próprias escalas, confirma presença, conversa no chat e marca as datas em que não pode.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="perguntas">
+      <div class="wrap">
+        <div class="sec-title">
+          <span class="kicker">Perguntas</span>
+          <h2>Dúvidas frequentes</h2>
+        </div>
+        <div class="faq">
+          <details><summary>Precisa instalar algum aplicativo?</summary><p>Não. O Escala Sim abre no navegador e pode ser adicionado à tela inicial do celular, funcionando como um app. Vale para Android, iPhone e computador.</p></details>
+          <details><summary>Serve para outras equipes além do louvor?</summary><p>Sim. Já funciona com a equipe de áudio, e outras equipes, como mídia e recepção, podem ter suas próprias escalas.</p></details>
+          <details><summary>Os dados da igreja ficam seguros?</summary><p>Os dados ficam no Google Cloud, no Brasil, com acesso por login e regras de permissão. Cada pessoa só vê o que o seu papel permite.</p></details>
+          <details><summary>Quanto custa?</summary><p>Estamos abrindo para as primeiras igrejas. Fale com a gente para conhecer as condições de lançamento.</p></details>
+          <details><summary>Já está sendo usado por alguma igreja?</summary><p>Sim! O Escala Sim nasceu dentro de um ministério de louvor e é usado toda semana pela equipe de louvor e de áudio.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="wrap">
+        <div class="band">
+          <h2>Quer o Escala Sim na sua igreja?</h2>
+          <p>Conte um pouco sobre o seu ministério e a gente te mostra como começar.</p>
+          <div class="cta" style="justify-content:center">
+            <a class="btn btn-white" href="mailto:contato@escalasim.com.br?subject=Quero%20o%20Escala%20Sim%20na%20minha%20igreja">✉️ contato@escalasim.com.br</a>
+            <a class="btn btn-ghost" href="https://vitorpantano.github.io/ministerio_louvor/?demo=admin" target="_blank" rel="noopener">👀 Ver demonstração</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="logo" href="#"><img src="favicon.svg" alt="" width="28" height="28"><span>Escala <b>Sim</b></span></a>
+      <span>© <span id="ano">2026</span> Escala Sim · Feito com 💜 para quem serve no louvor</span>
+    </div>
+  </footer>
+  <script>document.getElementById("ano").textContent = new Date().getFullYear();</script>
+</body>
+</html>
