@@ -123,36 +123,6 @@
     details p { color: var(--muted); margin: 10px 0 0; }
 
 
-    /* Comparativo */
-    .cmp-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; max-width: 900px; margin: 0 auto; }
-    .cmp-scroll { overflow-x: auto; }
-    .cmp { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
-    .cmp th, .cmp td { padding: 14px 18px; text-align: center; border-bottom: 1px solid var(--line); vertical-align: middle; }
-    .cmp tbody tr:last-child td { border-bottom: 0; }
-    .cmp th:first-child, .cmp td:first-child { text-align: left; }
-    .cmp thead th { background: #faf7f4; font-size: 15px; font-weight: 800; }
-    .cmp thead th.us { background: var(--brand); color: #fff; }
-    .cmp td.us { background: #f7f3ff; }
-    .cmp td:first-child b { display: block; font-weight: 700; }
-    .cmp td:first-child span { display: block; color: var(--muted); font-size: 13px; }
-    .cmp .grp td { background: #faf7f4; font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-2); padding: 10px 18px; }
-    .y, .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; font-weight: 800; font-size: 14px; }
-    .y { background: var(--ok); color: #fff; }
-    .n { background: #eee6de; color: #9a8f86; }
-    .cmp small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 4px; line-height: 1.35; }
-    @media (max-width: 600px) {
-      .cmp { min-width: 0; table-layout: fixed; font-size: 14px; }
-      .cmp th, .cmp td { padding: 12px 8px; }
-      .cmp th:first-child, .cmp td:first-child { width: 46%; padding-left: 14px; }
-      .cmp thead th { font-size: 13.5px; }
-      .cmp td:first-child span { font-size: 12px; }
-      .cmp small { font-size: 11.5px; }
-      .cmp .grp td { padding: 9px 14px; }
-    }
-    .cmp-note { max-width: 900px; margin: 16px auto 0; color: var(--muted); font-size: 13px; text-align: center; }
-    .extras { max-width: 900px; margin: 28px auto 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-    .extras span { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; }
-
     /* Planos */
     .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .plan { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; display: flex; flex-direction: column; }
@@ -169,6 +139,15 @@
     @media (max-width: 760px) { .trial { grid-template-columns: 1fr; } }
     .plan-cta { text-align: center; margin-top: 28px; }
 
+    /* Suporte */
+    .support { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+    .sup-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .sup-card h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.01em; }
+    .sup-card p { color: var(--muted); margin: 0 0 18px; }
+    .sup-card ul { margin: 0; padding-left: 18px; color: var(--muted); display: grid; gap: 6px; font-size: 15px; }
+    .sup-mail { font-weight: 800; color: var(--brand-2); word-break: break-all; }
+    @media (max-width: 760px) { .support { grid-template-columns: 1fr; } }
+
     footer { padding: 36px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
   </style>
@@ -180,9 +159,9 @@
       <nav>
         <a href="#recursos">Recursos</a>
         <a href="#como-funciona">Como funciona</a>
-        <a href="#comparativo">Comparativo</a>
         <a href="#planos">Planos</a>
         <a href="#perguntas">Perguntas</a>
+        <a href="#suporte">Suporte</a>
         <a class="btn btn-ghost btn-sm" href="https://vitorpantano.github.io/ministerio_louvor/">Entrar</a>
         <a class="btn btn-primary btn-sm hide-xs" href="https://vitorpantano.github.io/ministerio_louvor/">Começar grátis</a>
       </nav>
@@ -314,47 +293,6 @@
       </div>
     </section>
 
-    <section id="comparativo">
-      <div class="wrap">
-        <div class="sec-title">
-          <span class="kicker">Comparativo</span>
-          <h2>Escala Sim × LouveApp</h2>
-          <p>Uma comparação honesta, recurso por recurso, para você escolher o que serve melhor ao seu ministério.</p>
-        </div>
-        <div class="cmp-box"><div class="cmp-scroll">
-          <table class="cmp">
-            <thead><tr><th>Recurso</th><th class="us">Escala Sim</th><th>LouveApp</th></tr></thead>
-            <tbody>
-              <tr class="grp"><td colspan="3">Escalas</td></tr>
-              <tr><td><b>Escalas por função</b><span>Ministro, vocal, instrumentos, áudio…</span></td><td class="us"><span class="y" aria-label="Sim">✓</span></td><td><span class="y" aria-label="Sim">✓</span></td></tr>
-              <tr><td><b>Datas indisponíveis</b><span>Cada membro marca quando não pode</span></td><td class="us"><span class="y" aria-label="Sim">✓</span></td><td><span class="y" aria-label="Sim">✓</span></td></tr>
-              <tr><td><b>Alerta de conflito na escala</b><span>Quando alguém escalado está indisponível</span></td><td class="us"><span class="y" aria-label="Sim">✓</span></td><td><span class="y" aria-label="Sim">✓</span></td></tr>
-              <tr><td><b>Visão do mês para imprimir</b><span>Quadro do mês, como a planilha</span></td><td class="us"><span class="y" aria-label="Sim">✓</span><small>Quinta, domingo manhã/noite e extras</small></td><td><span class="n" aria-label="Não">✕</span><small>Não encontramos</small></td></tr>
-              <tr><td><b>Geração automática de escala</b></td><td class="us"><span class="n" aria-label="Não">✕</span></td><td><span class="y" aria-label="Sim">✓</span></td></tr>
-              <tr><td><b>Escalas recorrentes</b></td><td class="us"><span class="n" aria-label="Não">✕</span></td><td><span class="y" aria-label="Sim">✓</span></td></tr>
-              <tr class="grp"><td colspan="3">Comunicação</td></tr>
-              <tr><td><b>Chat da equipe</b></td><td class="us"><span class="y" aria-label="Sim">✓</span><small>Um chat em cada escala</small></td><td><span class="y" aria-label="Sim">✓</span></td></tr>
-              <tr><td><b>Lembrete no celular (notificação)</b></td><td class="us"><span class="y" aria-label="Sim">✓</span><small>7, 3 e 1 dia antes</small></td><td><span class="y" aria-label="Sim">✓</span></td></tr>
-              <tr><td><b>Lembrete por WhatsApp</b></td><td class="us"><span class="y" aria-label="Sim">✓</span><small>Escala do áudio</small></td><td><span class="y" aria-label="Sim">✓</span></td></tr>
-              <tr><td><b>Lembrete por e-mail</b></td><td class="us"><span class="y" aria-label="Sim">✓</span><small>Escala do áudio</small></td><td><span class="n" aria-label="Não">✕</span><small>Não encontramos</small></td></tr>
-              <tr><td><b>Confirmação de presença</b></td><td class="us"><span class="y" aria-label="Sim">✓</span><small>Louvor e áudio</small></td><td><span class="y" aria-label="Sim">✓</span></td></tr>
-              <tr class="grp"><td colspan="3">Repertório e ensaio</td></tr>
-              <tr><td><b>Repertório com cifra e vídeo</b></td><td class="us"><span class="y" aria-label="Sim">✓</span></td><td><span class="y" aria-label="Sim">✓</span></td></tr>
-              <tr><td><b>Tom e BPM por culto</b></td><td class="us"><span class="y" aria-label="Sim">✓</span></td><td><span class="n" aria-label="Não">✕</span><small>Não encontramos</small></td></tr>
-              <tr><td><b>Metrônomo integrado</b></td><td class="us"><span class="y" aria-label="Sim">✓</span></td><td><span class="n" aria-label="Não">✕</span><small>Não encontramos</small></td></tr>
-              <tr><td><b>Integração com Holyrics e Google Agenda</b></td><td class="us"><span class="n" aria-label="Não">✕</span></td><td><span class="y" aria-label="Sim">✓</span></td></tr>
-              <tr class="grp"><td colspan="3">Acesso</td></tr>
-              <tr><td><b>Funciona no navegador</b><span>Android, iPhone e computador</span></td><td class="us"><span class="y" aria-label="Sim">✓</span><small>E vira app na tela inicial</small></td><td><span class="y" aria-label="Sim">✓</span></td></tr>
-              <tr><td><b>App na App Store / Google Play</b></td><td class="us"><span class="n" aria-label="Não">✕</span><small>Instala pelo navegador</small></td><td><span class="y" aria-label="Sim">✓</span></td></tr>
-              <tr><td><b>Agenda da igreja</b><span>Cultos, ensaios e eventos</span></td><td class="us"><span class="y" aria-label="Sim">✓</span></td><td><span class="n" aria-label="Não">✕</span><small>Não encontramos</small></td></tr>
-              <tr><td><b>Demonstração sem cadastro</b></td><td class="us"><span class="y" aria-label="Sim">✓</span></td><td><span class="n" aria-label="Não">✕</span><small>Não encontramos</small></td></tr>
-            </tbody>
-          </table>
-        </div></div>
-        <p class="cmp-note">Informações do LouveApp obtidas no site oficial e na App Store em dezembro de 2026. “Não encontramos” quer dizer que o recurso não aparece nas informações públicas; pode ter mudado desde então. LouveApp é marca de seus respectivos donos. Achou algo desatualizado? Escreva para contato@escalasim.com.br.</p>
-      </div>
-    </section>
-
     <section id="planos">
       <div class="wrap">
         <div class="sec-title">
@@ -410,6 +348,34 @@
       </div>
     </section>
 
+    <section id="suporte" style="padding-top: 24px">
+      <div class="wrap">
+        <div class="sec-title">
+          <span class="kicker">Suporte</span>
+          <h2>Precisa de ajuda? A gente responde</h2>
+          <p>Ficou com alguma dúvida, encontrou um problema ou quer sugerir uma melhoria? Fale com o suporte.</p>
+        </div>
+        <div class="support">
+          <div class="sup-card">
+            <h3>✉️ Fale com o suporte</h3>
+            <p>Mande um e-mail contando o que aconteceu. Se puder, diga o nome do seu ministério e mande um print da tela.</p>
+            <p style="margin:0 0 18px"><a class="sup-mail" href="mailto:suporte@escalasim.com.br?subject=Suporte%20Escala%20Sim">suporte@escalasim.com.br</a></p>
+            <a class="btn btn-primary" href="mailto:suporte@escalasim.com.br?subject=Suporte%20Escala%20Sim">Enviar e-mail para o suporte</a>
+          </div>
+          <div class="sup-card">
+            <h3>💡 Podemos ajudar com</h3>
+            <ul>
+              <li>Acesso, login e senha</li>
+              <li>Convites e aprovação da equipe</li>
+              <li>Notificações no celular</li>
+              <li>Planos e ativação</li>
+              <li>Dúvidas sobre como usar o app</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="contato">
       <div class="wrap">
         <div class="band">
@@ -428,7 +394,7 @@
   <footer>
     <div class="wrap">
       <a class="logo" href="#"><img src="favicon.svg" alt="" width="28" height="28"><span>Escala <b>Sim</b></span></a>
-      <span><a href="https://vitorpantano.github.io/ministerio_louvor/" style="font-weight:700;color:var(--brand)">Entrar no app</a> · © <span id="ano">2026</span> Escala Sim · Feito com 💜 para quem serve no louvor</span>
+      <span><a href="https://vitorpantano.github.io/ministerio_louvor/" style="font-weight:700;color:var(--brand)">Entrar no app</a> · <a href="mailto:suporte@escalasim.com.br" style="color:inherit">suporte@escalasim.com.br</a> · © <span id="ano">2026</span> Escala Sim · Feito com 💜 para quem serve no louvor</span>
     </div>
   </footer>
   <script>document.getElementById("ano").textContent = new Date().getFullYear();</script>
