@@ -140,13 +140,19 @@
     .plan-cta { text-align: center; margin-top: 28px; }
 
     /* Suporte */
-    .support { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+    .support { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .sup-card { display: flex; flex-direction: column; }
+    .sup-card .btn { margin-top: auto; }
+    .btn-wa { background: #25d366; color: #fff !important; box-shadow: 0 8px 20px -8px rgba(37, 211, 102, .6); }
+    .btn-wa:hover { background: #1fb457; }
+    .sup-wa { font-weight: 800; color: #128c4a; }
     .sup-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
     .sup-card h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.01em; }
     .sup-card p { color: var(--muted); margin: 0 0 18px; }
     .sup-card ul { margin: 0; padding-left: 18px; color: var(--muted); display: grid; gap: 6px; font-size: 15px; }
     .sup-mail { font-weight: 800; color: var(--brand-2); word-break: break-all; }
-    @media (max-width: 760px) { .support { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .support { grid-template-columns: 1fr 1fr; } .support .sup-card:last-child { grid-column: 1 / -1; } }
+    @media (max-width: 640px) { .support { grid-template-columns: 1fr; } }
 
     footer { padding: 36px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
@@ -353,14 +359,20 @@
         <div class="sec-title">
           <span class="kicker">Suporte</span>
           <h2>Precisa de ajuda? A gente responde</h2>
-          <p>Ficou com alguma dúvida, encontrou um problema ou quer sugerir uma melhoria? Fale com o suporte.</p>
+          <p>Ficou com alguma dúvida, encontrou um problema ou quer sugerir uma melhoria? Fale com o suporte pelo WhatsApp ou por e-mail.</p>
         </div>
         <div class="support">
           <div class="sup-card">
-            <h3>✉️ Fale com o suporte</h3>
+            <h3>💬 WhatsApp</h3>
+            <p>O jeito mais rápido de falar com a gente. Atendimento de segunda a sexta, das 9h às 18h.</p>
+            <p style="margin:0 0 18px"><a class="sup-wa" href="https://wa.me/5515900000000?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20o%20Escala%20Sim." target="_blank" rel="noopener">(15) 90000-0000</a></p>
+            <a class="btn btn-wa" href="https://wa.me/5515900000000?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20o%20Escala%20Sim." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          </div>
+          <div class="sup-card">
+            <h3>✉️ E-mail</h3>
             <p>Mande um e-mail contando o que aconteceu. Se puder, diga o nome do seu ministério e mande um print da tela.</p>
             <p style="margin:0 0 18px"><a class="sup-mail" href="mailto:suporte@escalasim.com.br?subject=Suporte%20Escala%20Sim">suporte@escalasim.com.br</a></p>
-            <a class="btn btn-primary" href="mailto:suporte@escalasim.com.br?subject=Suporte%20Escala%20Sim">Enviar e-mail para o suporte</a>
+            <a class="btn btn-primary" href="mailto:suporte@escalasim.com.br?subject=Suporte%20Escala%20Sim">Enviar e-mail</a>
           </div>
           <div class="sup-card">
             <h3>💡 Podemos ajudar com</h3>
