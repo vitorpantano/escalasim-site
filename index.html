@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Escala Sim · Escalas do louvor e de todos os ministérios, sem planilha</title>
-  <meta name="description" content="Escala Sim organiza as escalas do ministério de louvor, áudio e demais equipes da igreja: confirmação de presença, repertório com tom e cifra, chat da escala, lembretes no celular e indisponibilidades. Grátis até 5 pessoas, com 15 dias de teste sem limite.">
+  <meta name="description" content="Escala Sim organiza as escalas de todos os ministérios da igreja (louvor, áudio, recepção, infantil e outros): confirmação de presença, aviso de conflito de horário, lista de pendências, repertório com tom e cifra e lembretes no celular. Grátis até 5 pessoas, com 15 dias de teste sem limite.">
   <meta name="theme-color" content="#6528f5">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://escalasim.com.br/">
@@ -102,7 +102,8 @@
     .show .shot .phone { position: relative; transform: none; width: 280px; }
     @media (max-width: 860px) { .show { grid-template-columns: 1fr; gap: 28px; } .show.rev .txt { order: 0; } }
 
-    .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    @media (max-width: 1000px) { .roles { grid-template-columns: 1fr 1fr; } }
     .role { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
     .role .em { font-size: 30px; }
     .role h3 { margin: 8px 0 6px; }
@@ -178,14 +179,14 @@
     <section class="hero">
       <div class="wrap">
         <div>
-          <span class="pill">🎉 15 dias grátis · grátis para sempre até 5 pessoas</span>
-          <h1>A escala do ministério,<br>com um <span class="yes">“Sim!”</span> de cada um.</h1>
-          <p class="lead">Chega de planilha, print no grupo e “quem toca domingo?”. No Escala Sim a liderança monta a escala, cada pessoa confirma pelo celular e todo mundo já chega sabendo as músicas, o tom e a cifra.</p>
+          <span class="pill">✨ Novo: todos os ministérios da igreja num app só</span>
+          <h1>A escala de cada ministério,<br>com um <span class="yes">“Sim!”</span> de cada um.</h1>
+          <p class="lead">Chega de planilha, print no grupo e “quem serve domingo?”. Louvor, áudio, recepção, infantil e todos os ministérios da igreja no mesmo app: cada líder monta a escala, cada pessoa confirma pelo celular e o louvor já chega sabendo as músicas, o tom e a cifra.</p>
           <div class="cta">
-            <a class="btn btn-primary" href="https://app.escalasim.com.br/">🚀 Criar meu ministério grátis</a>
+            <a class="btn btn-primary" href="https://app.escalasim.com.br/">🚀 Cadastrar minha igreja grátis</a>
             <a class="btn btn-ghost" href="https://app.escalasim.com.br/?demo=admin" target="_blank" rel="noopener">👀 Ver demonstração</a>
           </div>
-          <p class="fine">Cadastro em 1 minuto, sem cartão. Funciona no navegador, no Android e no iPhone.<br>Já usa o Escala Sim? <a href="https://app.escalasim.com.br/"><b>Entrar no app</b></a></p>
+          <p class="fine">15 dias grátis e grátis para sempre até 5 pessoas. Cadastro em 1 minuto, sem cartão. Funciona no navegador, no Android e no iPhone.<br>Já usa o Escala Sim? <a href="https://app.escalasim.com.br/"><b>Entrar no app</b></a></p>
         </div>
         <div class="phones" aria-hidden="true">
           <div class="phone a"><img src="img/escala.webp" alt="" loading="eager" width="390" height="700"></div>
@@ -198,12 +199,12 @@
       <div class="wrap">
         <div class="sec-title">
           <span class="kicker">Sabe aquela correria?</span>
-          <h2>Feito por quem serve no louvor e vive isso toda semana</h2>
+          <h2>Feito por quem serve na igreja e vive isso toda semana</h2>
         </div>
         <div class="pains">
           <div class="pain"><s>Planilha desatualizada</s><p>Cada um com uma versão diferente da escala no celular.</p></div>
           <div class="pain"><s>“Ninguém me avisou”</s><p>Gente que esqueceu o domingo ou descobriu na hora.</p></div>
-          <div class="pain"><s>“Qual é o tom?”</s><p>Repertório espalhado em mensagens, cifras e links perdidos.</p></div>
+          <div class="pain"><s>Escalado em dois lugares</s><p>A mesma pessoa no louvor e na recepção, no mesmo culto, e ninguém percebeu.</p></div>
         </div>
       </div>
     </section>
@@ -213,18 +214,21 @@
         <div class="sec-title">
           <span class="kicker">Recursos</span>
           <h2>Tudo que a equipe precisa, em um só lugar</h2>
-          <p>Simples para quem só quer ver a própria escala, completo para quem organiza.</p>
+          <p>Simples para quem só quer ver a própria escala, completo para quem organiza todos os ministérios.</p>
         </div>
         <div class="features">
-          <div class="feat"><div class="ic">🗓️</div><h3>Escalas por função</h3><p>Ministro, vocal, violão, baixo, bateria, áudio… monte cada culto em minutos.</p></div>
+          <div class="feat"><div class="ic">⛪</div><h3>Todos os ministérios</h3><p>Louvor, áudio, recepção, infantil, mídia… quantos a igreja tiver, cada um com seus líderes, escalas e equipe.</p></div>
+          <div class="feat"><div class="ic">👀</div><h3>Cada um vê o que é seu</h3><p>A pessoa marca de quais ministérios participa e só vê as escalas deles. O Admin vê tudo.</p></div>
+          <div class="feat"><div class="ic">🗓️</div><h3>Escalas por função</h3><p>Ministro, vocal, violão, bateria, mesa de som, porta, berçário… monte cada culto em minutos, com várias pessoas por escala.</p></div>
           <div class="feat"><div class="ic">✅</div><h3>Confirmação de presença</h3><p>Cada pessoa confirma com um toque, e quem montou a escala vê quem ainda não respondeu.</p></div>
           <div class="feat"><div class="ic">🔔</div><h3>Lembretes automáticos</h3><p>Notificação no celular, e-mail e WhatsApp dias antes da escala.</p></div>
           <div class="feat"><div class="ic">🎵</div><h3>Repertório com tom e cifra</h3><p>Músicas da escala com tom, BPM, cifra e vídeo, e histórico do que já foi tocado.</p></div>
           <div class="feat"><div class="ic">💬</div><h3>Chat de cada escala</h3><p>A conversa do culto fica junto da escala, só com quem está escalado.</p></div>
-          <div class="feat"><div class="ic">🚫</div><h3>Indisponibilidade</h3><p>Cada um marca as datas em que não pode, e o app avisa quando há conflito.</p></div>
+          <div class="feat"><div class="ic">⚠️</div><h3>Conflito de horário</h3><p>O app avisa quando alguém é escalado em dois ministérios no mesmo culto, ou numa data em que marcou que não pode.</p></div>
+          <div class="feat"><div class="ic">☑️</div><h3>Lista de pendências</h3><p>Cada ministério tem sua lista de tarefas com prazo: a liderança cadastra e marca o que foi feito, a equipe acompanha.</p></div>
           <div class="feat"><div class="ic">📋</div><h3>Visão do mês</h3><p>O quadro do mês inteiro, igual à planilha, pronto para imprimir ou mandar no grupo.</p></div>
-          <div class="feat"><div class="ic">⛪</div><h3>Todos os ministérios</h3><p>Louvor, áudio, recepção, infantil e quantos a igreja tiver, cada um com seus líderes, escalas e lista de pendências. O app avisa quem foi escalado em dois lugares no mesmo culto.</p></div>
-          <div class="feat"><div class="ic">⏱️</div><h3>Metrônomo e relatórios</h3><p>Metrônomo para o ensaio, e relatórios de quem mais serviu e das músicas mais tocadas.</p></div>
+          <div class="feat"><div class="ic">📆</div><h3>Agenda da igreja</h3><p>Cultos, ensaios, reuniões e eventos num calendário só, visível para todos os ministérios.</p></div>
+          <div class="feat"><div class="ic">⏱️</div><h3>Metrônomo e relatórios</h3><p>Metrônomo para o ensaio do louvor, e relatórios de quem mais serviu e das músicas mais tocadas.</p></div>
           <div class="feat"><div class="ic">📨</div><h3>Convite por link ou código</h3><p>Mande o link no WhatsApp: a pessoa cria a conta, escolhe seus ministérios e entra na igreja, esperando a sua aprovação.</p></div>
           <div class="feat"><div class="ic">🎨</div><h3>A cara da sua igreja</h3><p>Coloque o nome e o logo da sua igreja, que aparecem para toda a equipe.</p></div>
           <div class="feat"><div class="ic">🔀</div><h3>Várias igrejas, um login</h3><p>Serve em duas igrejas? Troque de igreja com um toque, com a mesma conta.</p></div>
@@ -242,12 +246,12 @@
         <div class="show rev">
           <div class="txt">
             <span class="kicker">1 · Comece</span>
-            <h3>Crie o ministério e chame a equipe</h3>
-            <p>Em um minuto o ministério está criado. Depois é só mandar o link no grupo: cada pessoa faz o próprio cadastro e você aprova.</p>
+            <h3>Cadastre a igreja e chame a equipe</h3>
+            <p>Em um minuto a igreja está cadastrada, com os ministérios que ela tem. Depois é só mandar o link no grupo: cada pessoa faz o próprio cadastro, escolhe seus ministérios e você aprova.</p>
             <ul>
               <li>Código e link de convite prontos para o WhatsApp</li>
-              <li>Você aprova cada pessoa e define o papel e os instrumentos</li>
-              <li>Nome e logo do seu ministério no app</li>
+              <li>Você aprova cada pessoa e escolhe os líderes de cada ministério</li>
+              <li>Nome e logo da sua igreja no app</li>
             </ul>
           </div>
           <div class="shot"><div class="phone"><img src="img/convite.webp" alt="Tela de membros com o código e o link de convite" loading="lazy" width="390" height="700"></div></div>
@@ -257,9 +261,10 @@
           <div class="txt">
             <span class="kicker">2 · Monte</span>
             <h3>O mês inteiro num quadro só</h3>
-            <p>Quinta, domingo de manhã, domingo à noite e os eventos especiais, com quem toca cada instrumento.</p>
+            <p>Quinta, domingo de manhã, domingo à noite e os eventos especiais, com quem serve em cada função, em cada ministério.</p>
             <ul>
               <li>Alerta de quem marcou indisponibilidade naquela data</li>
+              <li>Aviso de quem já está em outro ministério no mesmo culto</li>
               <li>Pronto para imprimir ou compartilhar</li>
               <li>Cada um vê o próprio nome destacado</li>
               <li>Música nova? Cadastre sem sair da escala</li>
@@ -276,22 +281,23 @@
             <ul>
               <li>Confirmação de presença com um toque</li>
               <li>Notificação no celular, e-mail e WhatsApp</li>
-              <li>Escolha quantos dias antes avisar</li>
+              <li>Cada ministério escolhe quantos dias antes avisar</li>
               <li>Resumo do mês pronto para o grupo</li>
             </ul>
           </div>
-          <div class="shot"><div class="phone"><img src="img/audio.webp" alt="Escala do áudio com confirmação de presença" loading="lazy" width="390" height="700"></div></div>
+          <div class="shot"><div class="phone"><img src="img/ministerio.webp" alt="Página de um ministério com a próxima escala e a confirmação de presença" loading="lazy" width="390" height="700"></div></div>
         </div>
 
         <div class="show">
           <div class="txt">
             <span class="kicker">4 · Prepare</span>
-            <h3>Músicas, tom e cifra na mão de todos</h3>
+            <h3>No louvor, músicas, tom e cifra na mão de todos</h3>
             <p>O ministro monta o repertório e a equipe já ensaia com o tom certo, a cifra e o vídeo de referência.</p>
             <ul>
               <li>Repertório do ministério com busca e classificação</li>
               <li>Tom e BPM específicos para cada culto</li>
               <li>Metrônomo integrado</li>
+              <li>E em todo ministério, a lista de pendências do que falta fazer</li>
             </ul>
           </div>
           <div class="shot"><div class="phone"><img src="img/repertorio.webp" alt="Repertório com tom e cifra" loading="lazy" width="390" height="700"></div></div>
@@ -315,7 +321,7 @@
           <div class="plan"><span class="who">Mais de 100 pessoas</span><div class="price">R$ 49,90 <small>/mês</small></div><p>Sem limite de pessoas.</p></div>
         </div>
         <div class="trial">
-          <div><b>🎁 15 dias grátis, sem limite</b>Crie o ministério e use tudo com a equipe inteira, sem cartão.</div>
+          <div><b>🎁 15 dias grátis, sem limite</b>Cadastre a igreja e use tudo com todos os ministérios, sem cartão.</div>
           <div><b>👥 Só conta quem está ativo</b>Pedidos em análise e pessoas desativadas não entram na conta.</div>
           <div><b>💸 Pagamento por Pix</b>Veja seu plano no próprio app e peça a ativação quando quiser.</div>
         </div>
@@ -330,9 +336,10 @@
           <h2>Acesso certo para cada pessoa</h2>
         </div>
         <div class="roles">
-          <div class="role"><div class="em">👑</div><h3>Admin</h3><p>Convida e aprova a equipe, cuida do plano, do logo e vê tudo do ministério.</p></div>
-          <div class="role"><div class="em">🎤</div><h3>Ministro</h3><p>Monta escalas, escolhe as músicas e cuida do repertório e da agenda.</p></div>
-          <div class="role"><div class="em">🥁</div><h3>Membro</h3><p>Vê as próprias escalas, confirma presença, conversa no chat e marca as datas em que não pode.</p></div>
+          <div class="role"><div class="em">👑</div><h3>Admin</h3><p>Convida e aprova a equipe, cria os ministérios, escolhe os líderes, cuida do plano e vê tudo da igreja.</p></div>
+          <div class="role"><div class="em">⭐</div><h3>Líder</h3><p>Monta as escalas do seu ministério, cuida da lista de pendências e dos lembretes.</p></div>
+          <div class="role"><div class="em">🎤</div><h3>Ministro</h3><p>No louvor, monta escalas, escolhe as músicas e cuida do repertório e da agenda.</p></div>
+          <div class="role"><div class="em">🙋</div><h3>Membro</h3><p>Vê as escalas dos seus ministérios, confirma presença, conversa no chat e marca as datas em que não pode.</p></div>
         </div>
       </div>
     </section>
@@ -346,12 +353,14 @@
         <div class="faq">
           <details><summary>Precisa instalar algum aplicativo?</summary><p>Não. O Escala Sim abre no navegador e pode ser adicionado à tela inicial do celular, funcionando como um app. Vale para Android, iPhone e computador.</p></details>
           <details><summary>Serve para outras equipes além do louvor?</summary><p>Sim. A igreja cria os ministérios que tem (áudio, recepção, infantil, mídia, intercessão...), cada um com seus líderes e suas escalas. Cada pessoa marca de quais participa e só vê as escalas deles.</p></details>
-          <details><summary>Os dados do ministério ficam seguros?</summary><p>Os dados ficam no Google Cloud, no Brasil, com acesso por login e regras de permissão. Cada ministério é separado dos outros, e cada pessoa só vê o que o seu papel permite.</p></details>
+          <details><summary>Quem monta a escala de cada ministério?</summary><p>Os líderes do ministério, escolhidos pelo Admin da igreja (e o Admin, que pode tudo). No louvor, o Ministro também monta as escalas. Os demais membros veem as escalas dos ministérios de que participam e confirmam a presença.</p></details>
+          <details><summary>E se alguém for escalado em dois ministérios no mesmo culto?</summary><p>O app avisa na hora de montar a escala e mostra o conflito para a liderança ajustar. Basta cadastrar o horário de cada culto nas configurações do ministério.</p></details>
+          <details><summary>Os dados da igreja ficam seguros?</summary><p>Os dados ficam no Google Cloud, no Brasil, com acesso por login e regras de permissão. Cada igreja é separada das outras, e cada pessoa só vê o que o seu papel e os seus ministérios permitem.</p></details>
           <details><summary>Quanto custa?</summary><p>Até 5 pessoas ativas é grátis para sempre. De 6 a 15 pessoas, R$ 9,90/mês; de 16 a 25, R$ 19,90/mês; de 26 a 50, R$ 29,90/mês; de 51 a 100, R$ 39,90/mês; acima de 100, R$ 49,90/mês. O valor é por igreja, com todos os ministérios incluídos, e todos os planos têm todos os recursos.</p></details>
-          <details><summary>Como funciona o teste grátis?</summary><p>Ao criar o ministério você ganha 15 dias com tudo liberado, sem limite de pessoas e sem cartão. Depois disso ainda há 2 dias de tolerância. Se o ministério tiver mais de 5 pessoas ativas e nenhum plano, o app continua abrindo para todos, só que apenas para consulta, até um plano ser ativado. Nada é apagado.</p></details>
-          <details><summary>Como a equipe entra no ministério?</summary><p>Quem administra tem um código e um link de convite na tela Membros, com botão para mandar no WhatsApp. A pessoa cria a própria conta pelo link e fica aguardando aprovação. Também dá para cadastrar alguém direto pelo e-mail.</p></details>
-          <details><summary>Posso participar de mais de um ministério?</summary><p>Pode. Com o mesmo login você entra em quantos ministérios quiser e troca entre eles no topo do app.</p></details>
-          <details><summary>Já está sendo usado por alguma igreja?</summary><p>Sim! O Escala Sim nasceu dentro de um ministério de louvor e é usado toda semana pela equipe de louvor e de áudio.</p></details>
+          <details><summary>Como funciona o teste grátis?</summary><p>Ao cadastrar a igreja você ganha 15 dias com tudo liberado, sem limite de pessoas e sem cartão. Depois disso ainda há 2 dias de tolerância. Se a igreja tiver mais de 5 pessoas ativas e nenhum plano, o app continua abrindo para todos, só que apenas para consulta, até um plano ser ativado. Nada é apagado.</p></details>
+          <details><summary>Como a equipe entra no app?</summary><p>Quem administra tem um código e um link de convite na tela Membros, com botão para mandar no WhatsApp. A pessoa cria a própria conta pelo link, escolhe de quais ministérios participa e fica aguardando aprovação. Também dá para cadastrar alguém direto pelo e-mail.</p></details>
+          <details><summary>Posso participar de mais de um ministério? E de outra igreja?</summary><p>Pode. Na igreja você marca todos os ministérios de que participa e vê as escalas de cada um. E, com o mesmo login, também pode entrar em outra igreja e trocar entre elas no topo do app.</p></details>
+          <details><summary>Já está sendo usado por alguma igreja?</summary><p>Sim! O Escala Sim nasceu dentro de um ministério de louvor e é usado toda semana pelas equipes de louvor e de áudio da igreja.</p></details>
         </div>
       </div>
     </section>
@@ -372,7 +381,7 @@
           </div>
           <div class="sup-card">
             <h3>✉️ E-mail</h3>
-            <p>Mande um e-mail contando o que aconteceu. Se puder, diga o nome do seu ministério e mande um print da tela.</p>
+            <p>Mande um e-mail contando o que aconteceu. Se puder, diga o nome da sua igreja e mande um print da tela.</p>
             <p style="margin:0 0 18px"><a class="sup-mail" href="mailto:suporte@escalasim.com.br?subject=Suporte%20Escala%20Sim">suporte@escalasim.com.br</a></p>
             <a class="btn btn-primary" href="mailto:suporte@escalasim.com.br?subject=Suporte%20Escala%20Sim">Enviar e-mail</a>
           </div>
@@ -393,10 +402,10 @@
     <section id="contato">
       <div class="wrap">
         <div class="band">
-          <h2>Bora organizar a escala do seu ministério?</h2>
-          <p>Crie o ministério agora e teste 15 dias grátis com a equipe toda. Ficou com dúvida? Fale com a gente.</p>
+          <h2>Bora organizar as escalas da sua igreja?</h2>
+          <p>Cadastre a igreja agora e teste 15 dias grátis com todos os ministérios. Ficou com dúvida? Fale com a gente.</p>
           <div class="cta" style="justify-content:center">
-            <a class="btn btn-white" href="https://app.escalasim.com.br/">🚀 Criar meu ministério grátis</a>
+            <a class="btn btn-white" href="https://app.escalasim.com.br/">🚀 Cadastrar minha igreja grátis</a>
             <a class="btn btn-ghost" href="mailto:contato@escalasim.com.br?subject=D%C3%BAvida%20sobre%20o%20Escala%20Sim">✉️ contato@escalasim.com.br</a>
           </div>
           <p style="margin:18px 0 0;font-size:15px">Já tem conta? <a href="https://app.escalasim.com.br/" style="color:#fff;font-weight:700">Entrar no app →</a></p>
@@ -408,7 +417,7 @@
   <footer>
     <div class="wrap">
       <a class="logo" href="#"><img src="favicon.svg" alt="" width="28" height="28"><span>Escala <b>Sim</b></span></a>
-      <span><a href="https://app.escalasim.com.br/" style="font-weight:700;color:var(--brand)">Entrar no app</a> · <a href="mailto:suporte@escalasim.com.br" style="color:inherit">suporte@escalasim.com.br</a> · <a href="termos.html" style="color:inherit">Termos de Uso</a> · <a href="privacidade.html" style="color:inherit">Privacidade</a> · © <span id="ano">2026</span> Escala Sim · Feito com 💜 para quem serve na igreja · <span title="Versão do site (Versionamento Semântico)">v1.2.0</span></span>
+      <span><a href="https://app.escalasim.com.br/" style="font-weight:700;color:var(--brand)">Entrar no app</a> · <a href="mailto:suporte@escalasim.com.br" style="color:inherit">suporte@escalasim.com.br</a> · <a href="termos.html" style="color:inherit">Termos de Uso</a> · <a href="privacidade.html" style="color:inherit">Privacidade</a> · © <span id="ano">2026</span> Escala Sim · Feito com 💜 para quem serve na igreja · <span title="Versão do site (Versionamento Semântico)">v1.3.0</span></span>
     </div>
   </footer>
   <script>document.getElementById("ano").textContent = new Date().getFullYear();</script>

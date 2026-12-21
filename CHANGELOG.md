@@ -5,6 +5,15 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 MAJOR = mudança grande, MINOR = seção ou página nova, PATCH = ajuste pequeno.
 A versão aparece no rodapé do `index.html`; ao mudar o site, suba a versão lá e aqui.
 
+## [1.3.0] - 2026-12-21
+### Adicionado
+- Recursos novos do app 2.0: cada um vê só os seus ministérios, conflito de horário entre
+  ministérios, lista de pendências e agenda da igreja.
+- Imagem nova de um ministério no "Como funciona".
+- Papel **Líder** na seção de papéis e perguntas sobre quem monta as escalas e conflitos.
+### Alterado
+- Textos do site falam da **igreja** (a conta) e de todos os ministérios, não só do louvor.
+
 ## [1.2.0] - 2026-12-21
 ### Alterado
 - App 2.0.0: um plano por igreja com todos os ministérios. Novas faixas: 26 a 50 (R$ 29,90),
